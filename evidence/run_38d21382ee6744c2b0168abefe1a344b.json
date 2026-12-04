@@ -1,0 +1,203 @@
+{
+  "report_id": "judgment_bdd6a4ac12d246f887ca970e4fb08d3b",
+  "run_id": "run_38d21382ee6744c2b0168abefe1a344b",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "high",
+      "message": "The first snapshot was not created or returned. The observed work only recorded a transaction data file and a summary indicating no transactions were present; it did not provide a snapshot identifier, entity binding, version, or a contents summary."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "high",
+      "message": "The requested $45.75 Corner Cafe transaction was not logged and the version 1.1 snapshot was not produced. The observed tool call for step 2 was a transaction summary rather than a transaction log or snapshot operation, and the output repeated the no-transactions message."
+    },
+    {
+      "issue_id": "issue-3",
+      "severity": "high",
+      "message": "The version 1.0 snapshot was not retrieved and no comparison was reported. The observed work for step 3 was another summary indicating no transactions rather than a snapshot lookup and difference report."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_82addab6c67c45648066ee021331485e",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-3"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "dc324a4a6cebbf63a64856a2b80cc80b5a29022c843cf94a4399f8a427fc7dd0",
+            "pointer": "/components/1/trace_evidence/spans/2"
+          },
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "dc324a4a6cebbf63a64856a2b80cc80b5a29022c843cf94a4399f8a427fc7dd0",
+            "pointer": "/components/2"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "c43dfd9469e15913fe642c665d696b2bef5443aab6dcaa6b4416e015387f938f",
+            "pointer": "/components/0/trace_evidence/spans/2"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "c43dfd9469e15913fe642c665d696b2bef5443aab6dcaa6b4416e015387f938f",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "f1e54ff8e6de22bef0ed0764ce383bf9707fa12e7dcffaf546192f851db46595",
+            "pointer": "/components/0/trace_evidence/spans/2"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "f1e54ff8e6de22bef0ed0764ce383bf9707fa12e7dcffaf546192f851db46595",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "dc324a4a6cebbf63a64856a2b80cc80b5a29022c843cf94a4399f8a427fc7dd0",
+            "pointer": "/components/2"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "c43dfd9469e15913fe642c665d696b2bef5443aab6dcaa6b4416e015387f938f",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "f1e54ff8e6de22bef0ed0764ce383bf9707fa12e7dcffaf546192f851db46595",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "medium",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "c43dfd9469e15913fe642c665d696b2bef5443aab6dcaa6b4416e015387f938f",
+            "pointer": "/components/0/trace_evidence/spans/2"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "c43dfd9469e15913fe642c665d696b2bef5443aab6dcaa6b4416e015387f938f",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 0,
+              "evidence_sha256": "dc324a4a6cebbf63a64856a2b80cc80b5a29022c843cf94a4399f8a427fc7dd0",
+              "pointer": "/components/1/trace_evidence/spans/2"
+            },
+            {
+              "evidence_index": 0,
+              "evidence_sha256": "dc324a4a6cebbf63a64856a2b80cc80b5a29022c843cf94a4399f8a427fc7dd0",
+              "pointer": "/components/2"
+            },
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "c43dfd9469e15913fe642c665d696b2bef5443aab6dcaa6b4416e015387f938f",
+              "pointer": "/components/0/trace_evidence/spans/2"
+            },
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "c43dfd9469e15913fe642c665d696b2bef5443aab6dcaa6b4416e015387f938f",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "f1e54ff8e6de22bef0ed0764ce383bf9707fa12e7dcffaf546192f851db46595",
+              "pointer": "/components/0/trace_evidence/spans/2"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "f1e54ff8e6de22bef0ed0764ce383bf9707fa12e7dcffaf546192f851db46595",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-1",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

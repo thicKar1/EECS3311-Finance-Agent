@@ -27,3 +27,11 @@ The `FinanceAgent` integrates with `LLMClient` to perform a true multi-step reas
 * **Reason:** The LLM analyzes the user query and selects a tool from the `ToolFactory`.
 * **Act:** The agent executes the selected tool (e.g., `TransactionTool`) to fetch or modify local data.
 * **Synthesize:** The LLM generates a final, contextual response using the tool's output.
+
+## Stage 3: Build, Preflight, and KUMA Evaluation
+
+1. Run unit tests: `mvn test`
+2. Build runnable JAR: `mvn package -DskipTests`
+3. Copy `target/my-agent.jar` and `requirement.md` into `KUMA-Java/course-demo` and run: `docker build -t finance-agent-eval:course .`
+4. Run local preflight check: `docker run --rm --env-file .env -e PREFLIGHT_INPUTS --mount "type=bind,source=$($PWD.Path)/results,target=/results" finance-agent-eval:course python preflight.py`
+5. Run official KUMA evaluation: `docker run --rm --env-file .env -e KUMA_MAX_STEPS --mount "type=bind,source=$($PWD.Path)/results,target=/results" finance-agent-eval:course`

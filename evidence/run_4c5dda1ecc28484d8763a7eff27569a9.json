@@ -1,0 +1,163 @@
+{
+  "report_id": "judgment_5025b84b5a894912a9f03b32afc7d887",
+  "run_id": "run_4c5dda1ecc28484d8763a7eff27569a9",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "high",
+      "message": "The step-1 budget update was routed to transaction logging, creating an unrequested $2500 entry and leaving the budget limit unchanged rather than updating it to $2500."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "high",
+      "message": "The step-2 transaction was logged with an incorrect category rather than Groceries, and the specified merchant was not captured."
+    },
+    {
+      "issue_id": "issue-3",
+      "severity": "high",
+      "message": "The step-3 status report still showed a $2000 budget limit and a total that incorporated the unrequested $2500 entry, so it did not reflect the requested $2500 budget update."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_1b3adbed23874f4c8f9f00e5e02fa6f0",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-3"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "867ea6cea12be9e3b818090ac884d61b4a24a6ddb98d72d37b2b97442e218d1d",
+            "pointer": "/components/1/trace_evidence/spans/2"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "10008e4c504ab5a4429db6211186bd9ae65f05ec762991c386275b48c2795f49",
+            "pointer": "/components/0/trace_evidence/spans/2"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "high",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "867ea6cea12be9e3b818090ac884d61b4a24a6ddb98d72d37b2b97442e218d1d",
+            "pointer": "/components/2"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "1fd23d1cbc120f71e52680033b40f49ae843a0c0bfbbb96d764fbf12fba9cfbf",
+            "pointer": "/components/2"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "10008e4c504ab5a4429db6211186bd9ae65f05ec762991c386275b48c2795f49",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "high",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "1fd23d1cbc120f71e52680033b40f49ae843a0c0bfbbb96d764fbf12fba9cfbf",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 0,
+              "evidence_sha256": "867ea6cea12be9e3b818090ac884d61b4a24a6ddb98d72d37b2b97442e218d1d",
+              "pointer": "/components/1/trace_evidence/spans/2"
+            },
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "1fd23d1cbc120f71e52680033b40f49ae843a0c0bfbbb96d764fbf12fba9cfbf",
+              "pointer": "/components/1/trace_evidence/spans/2"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "10008e4c504ab5a4429db6211186bd9ae65f05ec762991c386275b48c2795f49",
+              "pointer": "/components/0/trace_evidence/spans/2"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-1",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "report_id": "judgment_602638e682294e98bdee1056d89469b1",
+  "run_id": "run_86aeb44918e4452fabde29887bd8e475",
+  "status": "pass",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_a71dae0a499a4743bb8faed92bea7e5b",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "passed",
+        "issues": []
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "completed",
+        "confidence": "high",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "cad51e3c9b3c90e278d09952e78e0b63f43b293c0f119edeb3b55775b5b1aa84",
+            "pointer": "/components/1/trace_evidence/spans/2"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "ef4bcb9b4072493ed83814683dad742b57c8831f428736be30901e63a0fa43ce",
+            "pointer": "/components/0/trace_evidence/spans/2"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "e521f3c7ca43bc434db4e045f97aedb94d986cf024fa5a984d061daec143df17",
+            "pointer": "/components/1/trace_evidence/spans/2"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "artifact_quality": {
+        "status": "satisfactory",
+        "confidence": "high",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "cad51e3c9b3c90e278d09952e78e0b63f43b293c0f119edeb3b55775b5b1aa84",
+            "pointer": "/components/2"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "ef4bcb9b4072493ed83814683dad742b57c8831f428736be30901e63a0fa43ce",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "e521f3c7ca43bc434db4e045f97aedb94d986cf024fa5a984d061daec143df17",
+            "pointer": "/components/2"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "high",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "ef4bcb9b4072493ed83814683dad742b57c8831f428736be30901e63a0fa43ce",
+            "pointer": "/components/0"
+          },
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "cad51e3c9b3c90e278d09952e78e0b63f43b293c0f119edeb3b55775b5b1aa84",
+            "pointer": "/components/2"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "e521f3c7ca43bc434db4e045f97aedb94d986cf024fa5a984d061daec143df17",
+            "pointer": "/components/2"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references."
+  }
+}
