@@ -6,3 +6,7 @@
 # Compiled Java & scratch files
 *.class
 all_code.txt
+target/
+finance_transactions.csv
+clean_10_cases.txt
+kuma_10_cases_digest.txt

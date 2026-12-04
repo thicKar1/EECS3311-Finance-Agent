@@ -1,6 +1,7 @@
 import javax.swing.*;
 import java.awt.*;
 import java.util.Scanner;
+import java.io.IOException;
 
 public class ApplicationFacade {
     private final FinanceAgent agent;
@@ -92,6 +93,17 @@ public class ApplicationFacade {
     }
 
     public static void main(String[] args) {
+        for (String arg : args) {
+            if (arg.equalsIgnoreCase("--eval-session")) {
+                try {
+                    FinanceEvalSession.run();
+                } catch (Exception e) {
+                    System.err.println("Evaluation session failed: " + e.getMessage());
+                    System.exit(1);
+                }
+                return;
+            }
+        }
         ApplicationFacade facade = new ApplicationFacade();
         boolean cliMode = false;
         for (String arg : args) {
